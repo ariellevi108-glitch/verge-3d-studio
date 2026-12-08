@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SKY STACK 3D — Precision Arcade</title>
+  <meta name="description" content="Stack neon 3D blocks as high as you can. Chain perfect combos, beat the Daily Challenge, and challenge your friends!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="pill best-pill">
+      <span class="label">BEST</span>
+      <span id="best-score">0</span>
+    </div>
+    <div class="hud-actions">
+      <button id="sound-btn" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+    </div>
+  </header>
+
+  <!-- Live Score Overlay -->
+  <div id="score-container" class="score-container hidden">
+    <div id="live-score" class="live-score">0</div>
+    <div id="combo-badge" class="combo-badge hidden">PERFECT x2</div>
+    <div id="callout" class="callout hidden">GROW +10%</div>
+  </div>
+
+  <!-- Start Screen -->
+  <main id="start-screen" class="overlay-screen">
+    <div class="hero-card">
+      <div class="tag">3D PRECISION ARCADE</div>
+      <h1 class="game-title">SKY STACK <span>3D</span></h1>
+      <p class="subtitle">Tap or press Space at the exact moment. Chain 5 perfect drops to grow your block back.</p>
+
+      <div class="mode-switch" role="group" aria-label="Game Mode">
+        <button id="mode-endless" class="mode-btn active" data-mode="endless">Endless</button>
+        <button id="mode-daily" class="mode-btn" data-mode="daily">Daily Challenge</button>
+      </div>
+
+      <button id="play-btn" class="primary-btn">TAP TO PLAY</button>
+      <div class="hint">Click / Tap / Spacebar • 99% fail before Floor 30</div>
+    </div>
+  </main>
+
+  <!-- Game Over Screen -->
+  <section id="gameover-screen" class="overlay-screen hidden">
+    <div class="result-card">
+      <div id="result-tag" class="tag">TOWER COLLAPSED</div>
+      <h2 id="final-score" class="final-score">0</h2>
+      <div id="new-best-badge" class="new-best hidden">🏆 NEW PERSONAL BEST!</div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">MAX COMBO</span>
+          <span id="stat-combo" class="stat-value">x0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">PERFECTS</span>
+          <span id="stat-perfects" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">RANK</span>
+          <span id="stat-rank" class="stat-value">ROOKIE</span>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <button id="revive-btn" class="revive-btn hidden">⚡ Second Chance (Revive)</button>
+        <button id="retry-btn" class="primary-btn">PLAY AGAIN</button>
+        <button id="share-btn" class="secondary-btn">📋 SHARE SCORE</button>
+      </div>
+      <p id="share-feedback" class="share-feedback hidden">Copied! Paste into TikTok, WhatsApp, or X.</p>
+    </div>
+  </section>
+
+  <!-- Toast for portal/ad readiness -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

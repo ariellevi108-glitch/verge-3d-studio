@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriftShine Mobile Car Detailing Miami — 5.0★ 24/7 Luxury Mobile Detailing</title>
+  <meta name="description" content="5.0-star rated 24/7 mobile car detailing, paint correction, and 9H ceramic coating across Miami, Pinecrest, Coral Gables & Brickell. We come to your driveway." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Sticky Luxury Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">DS</span>
+        <div>
+          <strong>DRIFTSHINE</strong>
+          <small>MOBILE DETAILING • MIAMI</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#packages">Packages &amp; Pricing</a>
+        <a href="#finish-compare">Gloss Results</a>
+        <a href="#reviews">5.0★ Reviews</a>
+        <a href="#areas">Miami Areas</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+17869836028" class="phone-pill">📞 (786) 983-6028</a>
+        <button class="btn btn-primary btn-sm open-booking">Book 24/7</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO WITH INTERACTIVE 3D CERAMIC GLOSS STAGE -->
+  <section id="top" class="hero">
+    <canvas id="hero-3d"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="rating-pill">
+          <span class="stars-inline">★★★★★</span>
+          <span>5.0 PERFECT RATING • 53 GOOGLE REVIEWS • OPEN 24/7</span>
+        </div>
+
+        <h1 class="hero-title">
+          Showroom Gloss.<br />
+          <span>Delivered to Your</span><br />
+          Miami Driveway.
+        </h1>
+
+        <p class="hero-sub">
+          Trusted by Miami drivers for 6+ years. From daily luxury washes to multi-stage paint correction and 9H ceramic coating—Anthony &amp; the DriftShine mobile crew come to your home, condo, or office 24 hours a day.
+        </p>
+
+        <div class="hero-ctas">
+          <button class="btn btn-primary open-booking">Book Your Mobile Detail →</button>
+          <a href="#packages" class="btn btn-outline">See Live Pricing</a>
+        </div>
+
+        <div class="trust-bar">
+          <div>
+            <strong>5.0 ★</strong>
+            <span>53/53 Five-Star Reviews</span>
+          </div>
+          <div class="sep"></div>
+          <div>
+            <strong>24 / 7</strong>
+            <span>Day &amp; Night Mobile Crew</span>
+          </div>
+          <div class="sep"></div>
+          <div>
+            <strong>6+ Years</strong>
+            <span>Miami-Dade Trusted</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Dirty-to-Clean Wash & Coating Lab -->
+      <div class="hero-3d-dock">
+        <div class="dock-card">
+          <div class="dock-head">
+            <span class="live-dot"></span>
+            <span id="wash-status-label">FILTHY • ROAD GRIME &amp; MUD</span>
+          </div>
+          <p class="dock-sub">Click below to wash the muddy 3D Ferrari live—or drag the slider &amp; orbit 360°:</p>
+
+          <div class="wash-cta-row">
+            <button id="wash-trigger-btn" class="btn btn-primary btn-sm" style="flex:1;">✦ Wash &amp; 9H Ceramic Coat</button>
+            <button id="dirty-reset-btn" class="btn btn-outline btn-sm" title="Make Dirty Again">↺ Dirty</button>
+          </div>
+
+          <div class="wash-slider-wrap">
+            <span>Dirty</span>
+            <input type="range" id="wash-slider" min="0" max="100" value="0" aria-label="Wash Progress" />
+            <span>9H Mirror</span>
+          </div>
+
+          <div class="finish-switch" id="finish-switch" style="grid-template-columns: repeat(3, 1fr);">
+            <button class="finish-btn active" data-finish="rosso">Miami Rosso 9H</button>
+            <button class="finish-btn" data-finish="ceramic">9H Jet Black</button>
+            <button class="finish-btn" data-finish="stealth">Stealth PPF</button>
+          </div>
+          <div id="finish-caption" class="finish-caption">
+            <strong>Miami Rosso 9H:</strong> Wet showroom crimson gloss revealed underneath the mud.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES & CUSTOM QUOTE BY VEHICLE SIZE -->
+  <section id="packages" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">MOBILE DETAILING PACKAGES</span>
+        <h2>Pick Your Vehicle. <span>Get an Instant Quote.</span></h2>
+        <p>Every vehicle is quoted honestly based on size and condition. We arrive fully self-contained anywhere in Miami-Dade—24/7.</p>
+      </div>
+
+      <!-- Vehicle Size Switcher -->
+      <div class="vehicle-switcher" role="group" aria-label="Vehicle Size">
+        <button class="veh-btn active" data-size="sedan">Coupe / Sedan</button>
+        <button class="veh-btn" data-size="suv">SUV / Crossover</button>
+        <button class="veh-btn" data-size="large">Large Truck / Exotic</button>
+      </div>
+
+      <div class="packages-grid">
+        <article class="pkg-card">
+          <div class="pkg-top">
+            <span class="pkg-tag">TIER 01 • MAINTENANCE</span>
+            <h3>Express Glow Mobile Wash</h3>
+            <div class="pkg-quote-badge">Custom Quote</div>
+            <span class="pkg-time" data-sedan="⏱ Approx. 60 min • Coupe / Sedan" data-suv="⏱ Approx. 75 min • SUV / Crossover" data-large="⏱ Approx. 90 min • Truck / Exotic">⏱ Approx. 60 min • Coupe / Sedan</span>
+          </div>
+          <ul class="pkg-list">
+            <li>✓ pH-neutral snow foam &amp; scratch-free hand wash</li>
+            <li>✓ Deep wheel faces, barrels &amp; satin tire dressing</li>
+            <li>✓ Full interior vacuum, wipe-down &amp; streak-free glass</li>
+            <li>✓ SiO2 spray sealant for instant slickness &amp; shine</li>
+          </ul>
+          <button class="btn btn-outline open-booking" data-pkg="Express Glow Mobile Wash" style="width:100%;">
+            Get Exact Quote →
+          </button>
+        </article>
+
+        <article class="pkg-card featured">
+          <div class="popular-badge">MOST POPULAR IN MIAMI</div>
+          <div class="pkg-top">
+            <span class="pkg-tag">TIER 02 • COMPLETE RESTORATION</span>
+            <h3>Full Showroom Detail</h3>
+            <div class="pkg-quote-badge">Free Instant Quote</div>
+            <span class="pkg-time" data-sedan="⏱ Approx. 2.5 hrs • Coupe / Sedan" data-suv="⏱ Approx. 3.5 hrs • SUV / Crossover" data-large="⏱ Approx. 4.5 hrs • Truck / Exotic">⏱ Approx. 2.5 hrs • Coupe / Sedan</span>
+          </div>
+          <ul class="pkg-list">
+            <li>✓ Full exterior decon wash + iron &amp; clay bar treatment</li>
+            <li>✓ Hydrophobic ceramic paint sealant protection</li>
+            <li>✓ Deep interior steam sanitization &amp; stain extraction</li>
+            <li>✓ Luxury leather clean &amp; matte UV conditioning</li>
+            <li>✓ Door jambs, vents, trim restoration &amp; crystal glass</li>
+          </ul>
+          <button class="btn btn-primary open-booking" data-pkg="Full Showroom Detail" style="width:100%;">
+            Book Full Showroom Detail →
+          </button>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-top">
+            <span class="pkg-tag">TIER 03 • EXOTIC &amp; LUXURY</span>
+            <h3>Paint Correction + 9H Ceramic</h3>
+            <div class="pkg-quote-badge">Tailored Quote</div>
+            <span class="pkg-time" data-sedan="⏱ Multi-stage polish • Coupe / Sedan" data-suv="⏱ Multi-stage polish • SUV / Crossover" data-large="⏱ Multi-stage polish • Truck / Exotic">⏱ Multi-stage polish • Coupe / Sedan</span>
+          </div>
+          <ul class="pkg-list">
+            <li>✓ Machine swirl, haze &amp; light scratch removal</li>
+            <li>✓ Deep mirror gloss enhancement on dark &amp; exotic paint</li>
+            <li>✓ True 9H Ceramic Coating against Miami UV &amp; salt air</li>
+            <li>✓ Extreme water beading &amp; effortless future washes</li>
+          </ul>
+          <button class="btn btn-outline open-booking" data-pkg="Paint Correction + 9H Ceramic" style="width:100%;">
+            Request Ceramic Quote →
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BEFORE / AFTER PAINT COMPARISON -->
+  <section id="finish-compare" class="section section-alt">
+    <div class="container compare-grid">
+      <div class="compare-copy">
+        <span class="eyebrow">THE DRIFTSHINE DIFFERENCE</span>
+        <h2>Miami Sun Destroys Clearcoat.<br /><span>We Bring Back the Mirror.</span></h2>
+        <p>
+          Salt air, automatic car-wash brushes, and South Florida UV quickly turn jet-black paint hazy and swirled. Drag the slider to see how multi-stage polishing and 9H ceramic restore deep wet-look clarity.
+        </p>
+        <div class="mini-highlights">
+          <div>
+            <strong>100% Hand-Finished</strong>
+            <span>Zero harsh automated brushes touching your clearcoat</span>
+          </div>
+          <div>
+            <strong>Credit &amp; Debit Accepted</strong>
+            <span>Easy on-site checkout once you inspect the final shine</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-wrapper" id="ba-slider">
+        <div class="ba-layer ba-after">
+          <div class="ba-gloss-surface">
+            <div class="ba-reflection-bar"></div>
+            <div class="ba-droplets"></div>
+            <span class="ba-label after-label">AFTER • DRIFTSHINE 9H MIRROR</span>
+          </div>
+        </div>
+        <div class="ba-layer ba-before" id="ba-before-layer">
+          <div class="ba-swirl-surface">
+            <span class="ba-label before-label">BEFORE • SWIRLS &amp; UV HAZE</span>
+          </div>
+        </div>
+        <div class="ba-handle" id="ba-handle" aria-label="Drag to compare before and after">
+          <span>↔</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL VERIFIED GOOGLE REVIEWS -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">VERIFIED GOOGLE REVIEWS</span>
+        <h2>53 Five-Star Reviews.<br /><span>Zero Compromises.</span></h2>
+        <p>Real feedback from Miami car owners who trust DriftShine with their vehicles week after week.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-quote">
+            "Very professional and great service as usual. Been a customer for about 6 years now and have never been disappointed. Customer for life."
+          </p>
+          <div class="rev-author">
+            <strong>Albert Richards</strong>
+            <span>Verified Google Review • 5.0 ★</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-quote">
+            "Great management and service — Anthony was very friendly and professional. Always a pleasure having him here."
+          </p>
+          <div class="rev-author">
+            <strong>Camila Hoyos</strong>
+            <span>Verified Google Review • 5.0 ★</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-quote">
+            "10/10 service I love the way they left my car. I would love to come here again."
+          </p>
+          <div class="rev-author">
+            <strong>Sophia Vigoa</strong>
+            <span>Verified Google Review • 5.0 ★</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREAS & 24/7 CONTACT -->
+  <section id="areas" class="section section-alt">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <span class="eyebrow">MIAMI-DADE MOBILE COVERAGE</span>
+        <h2>Ready When You Are — <span>24 Hours a Day.</span></h2>
+        <p class="contact-desc">
+          Based in Pinecrest / Kendall (11995 SW 73rd Ave, Miami, FL 33156) with mobile units covering South Miami daily by appointment.
+        </p>
+
+        <div class="area-chips">
+          <span>Pinecrest</span>
+          <span>Kendall</span>
+          <span>Coral Gables</span>
+          <span>South Miami</span>
+          <span>Brickell</span>
+          <span>Coconut Grove</span>
+          <span>Doral</span>
+          <span>Miami Beach</span>
+        </div>
+
+        <div class="contact-actions">
+          <button class="btn btn-primary open-booking">Schedule Online in 60s →</button>
+          <a href="tel:+17869836028" class="btn btn-outline">Call (786) 983-6028</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Quick Info</h3>
+        <div class="info-row"><span>Hours</span><strong>Open 24 Hours (Mon–Sun)</strong></div>
+        <div class="info-row"><span>Phone / Text</span><strong>(786) 983-6028</strong></div>
+        <div class="info-row"><span>Base Address</span><strong>11995 SW 73rd Ave, Miami, FL</strong></div>
+        <div class="info-row"><span>Booking</span><strong>By Appointment (Mobile)</strong></div>
+        <div class="info-row"><span>Payment</span><strong>Credit &amp; Debit Cards Accepted</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 DriftShine Mobile Car Detailing Miami • (786) 983-6028</span>
+      <span class="footer-note">5.0★ Rated Mobile Auto Detailing • Miami, FL 33156</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div class="mobile-bar">
+    <a href="tel:+17869836028" class="btn btn-outline btn-sm">📞 Call</a>
+    <button class="btn btn-primary btn-sm open-booking" style="flex:1;">Book Mobile Detail 24/7 →</button>
+  </div>
+
+  <!-- 60-SECOND APPOINTMENT MODAL -->
+  <div id="booking-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <button id="close-modal" class="modal-close" aria-label="Close">✕</button>
+      <span class="eyebrow">INSTANT MOBILE APPOINTMENT</span>
+      <h3>Book DriftShine Miami</h3>
+      <form id="booking-form" class="book-form">
+        <div class="form-row">
+          <label>
+            <span>Package</span>
+            <select id="b-pkg">
+              <option>Express Glow Mobile Wash</option>
+              <option selected>Full Showroom Detail</option>
+              <option>Paint Correction + 9H Ceramic</option>
+              <option>24/7 Custom / Exotic Quote</option>
+            </select>
+          </label>
+          <label>
+            <span>Vehicle Size</span>
+            <select id="b-size">
+              <option>Coupe / Sedan</option>
+              <option>SUV / Crossover</option>
+              <option>Large Truck / Exotic</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Car Make &amp; Model</span>
+          <input type="text" id="b-car" placeholder="e.g., 2024 Mercedes-AMG GT / Porsche Macan" required />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Preferred Date</span>
+            <input type="date" id="b-date" required />
+          </label>
+          <label>
+            <span>Time Window (24/7)</span>
+            <select id="b-time">
+              <option>Morning (8 AM – 12 PM)</option>
+              <option>Afternoon (12 PM – 5 PM)</option>
+              <option>Evening (5 PM – 9 PM)</option>
+              <option>Late-Night 24/7 VIP</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Miami Address / Zip Code</span>
+          <input type="text" id="b-addr" placeholder="Pinecrest / Coral Gables / 33156" required />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Your Name</span>
+            <input type="text" id="b-name" placeholder="Your Name" required />
+          </label>
+          <label>
+            <span>Phone Number</span>
+            <input type="tel" id="b-phone" placeholder="(786) 555-0192" required />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Appointment Request →</button>
+      </form>
+
+      <div id="booking-done" class="book-done hidden">
+        <div class="done-check">✓</div>
+        <h4>Ready to Send to Anthony!</h4>
+        <p id="booking-summary"></p>
+        <div class="done-actions">
+          <a id="sms-link" href="#" class="btn btn-primary" style="width:100%;">💬 Send Instant SMS to (786) 983-6028</a>
+          <a id="wa-link" href="#" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">Send via WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/hero3d.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

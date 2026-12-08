@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HASAMPERA • מספרת גברים בתל אביב</title>
+  <meta name="description" content="מספרת גברים מקצועית — בחירת סגנון תספורת לפני ואחרי, ביקורות מאומתות מגוגל ותיאום תור ישיר בוואטסאפ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Editorial Top Bar -->
+  <header class="topbar" id="navbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="brand-crest" data-shop="monogram">HS</span>
+        <div class="brand-meta">
+          <span class="brand-name" data-shop="name">HASAMPERA</span>
+          <span class="brand-sub" data-shop="logoSub">BARBERSHOP • TEL AVIV</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a href="#studio">לפני / אחרי</a>
+        <a href="#menu">תפריט טיפולים</a>
+        <a href="#reviews">ביקורות</a>
+        <a href="#visit">שעות ומיקום</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="tel-link" data-shop-tel href="tel:0545257090" data-shop="phone">054-525-7090</a>
+        <button class="btn btn-ink btn-sm" id="openBookingNav" type="button">קביעת תור</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Asymmetric Editorial Hero + Real-Model Before/After Lookbook -->
+  <main id="top">
+    <section class="hero-section" id="studio">
+      <div class="container hero-layout">
+        <!-- Right Column (RTL): Editorial Typography & Style Picker -->
+        <div class="hero-editorial">
+          <div class="meta-strip">
+            <span class="meta-city" data-shop="city">תל אביב</span>
+            <span class="meta-divider">/</span>
+            <span class="meta-rating">★ <strong data-shop="rating">5.0</strong> (<span data-shop="reviewCountText">144 ביקורות בגוגל</span>)</span>
+          </div>
+
+          <h1 class="hero-title" data-shop="heroTitle">דיוק של ברברשופ אמיתי.</h1>
+
+          <p class="hero-lead" data-shop="heroDesc">
+            בחר סגנון תספורת, הזז את הסליידר כדי לראות את המהפך לפני ואחרי — וקבע תור אצל יובל בוואטסאפ תוך 30 שניות.
+          </p>
+
+          <!-- Style Selector synced to the Real Before/After Photos -->
+          <div class="cut-selector-block">
+            <div class="block-label">
+              <span>01 — בחר סגנון תספורת לצפייה במהפך</span>
+              <span class="selected-style-tag" id="selectedStyleName">Skin Fade נקי</span>
+            </div>
+
+            <div class="cut-grid" role="group" aria-label="בחירת סגנון תספורת">
+              <button class="cut-btn active" data-cut="skin-fade" type="button">
+                <strong>Skin Fade</strong>
+                <span>פייד אפס נקי + נפח עליון</span>
+              </button>
+              <button class="cut-btn" data-cut="textured-crop" type="button">
+                <strong>Textured Crop</strong>
+                <span>קרופ צרפתי עם טקסטורה חדה</span>
+              </button>
+              <button class="cut-btn" data-cut="buzz-lineup" type="button">
+                <strong>Buzz &amp; Lineup</strong>
+                <span>באז אחיד + קו מצח וזקן חד</span>
+              </button>
+              <button class="cut-btn" data-cut="classic-part" type="button">
+                <strong>Classic Part</strong>
+                <span>קלאסי עם שביל + זקן מפוסל</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-forest btn-lg" id="bookCutHeroBtn" type="button">
+              קבע תור לסגנון שבחרת בוואטסאפ
+            </button>
+            <a class="btn btn-line btn-lg" href="#menu">לתפריט הטיפולים</a>
+          </div>
+        </div>
+
+        <!-- Left Column (RTL): Photorealistic Before / After Comparison Studio -->
+        <div class="studio-stage-card">
+          <div class="stage-topbar">
+            <div class="stage-shop-stamp">
+              <span class="stamp-dot"></span>
+              <span data-shop="logoTop">HASAMPERA</span>
+              <span class="stamp-sep">•</span>
+              <span>BEFORE / AFTER</span>
+            </div>
+            <span class="stage-drag-cue">⇄ גרור להשוואה</span>
+          </div>
+
+          <div class="compare-stage" id="compareStage" aria-label="השוואת לפני ואחרי של תספורת">
+            <!-- Base Layer: AFTER (Fresh Haircut) -->
+            <img
+              id="afterImg"
+              class="compare-img"
+              src="images/after-skin-fade.jpg"
+              alt="אחרי תספורת — Skin Fade נקי"
+              draggable="false"
+            />
+
+            <!-- Clipped Layer: BEFORE (Overgrown Hair & Beard) -->
+            <div class="before-clip" id="beforeClip">
+              <img
+                id="beforeImg"
+                class="compare-img"
+                src="images/before.jpg"
+                alt="לפני תספורת"
+                draggable="false"
+              />
+            </div>
+
+            <!-- Subtle Personalized Business Logo Screen-Printed onto the Green Barber Cape -->
+            <div class="cape-logo-imprint" aria-hidden="true">
+              <span class="imprint-crest" data-shop="monogram">HS</span>
+              <span class="imprint-name" data-shop="logoTop">HASAMPERA</span>
+              <span class="imprint-sub" data-shop="city">תל אביב</span>
+            </div>
+
+            <!-- Corner Labels -->
+            <span class="compare-badge badge-before">לפני</span>
+            <span class="compare-badge badge-after" id="afterBadgeLabel">אחרי • Skin Fade</span>
+
+            <!-- Vertical Wipe Divider & Handle -->
+            <div class="compare-divider" id="compareDivider">
+              <div class="compare-handle" aria-hidden="true">⇄</div>
+            </div>
+
+            <!-- Accessible Range Overlay for Smooth Drag & Touch -->
+            <input
+              type="range"
+              id="compareRange"
+              class="compare-range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="הזז להשוואת לפני ואחרי"
+            />
+          </div>
+
+          <!-- Clean Controls Bar -->
+          <div class="stage-controls">
+            <div class="snap-row" role="group" aria-label="תצוגה מהירה">
+              <button class="snap-btn" data-snap="100" type="button">לפני תספורת</button>
+              <button class="snap-btn active" data-snap="50" type="button">השוואה 50/50</button>
+              <button class="snap-btn" data-snap="0" type="button">אחרי תספורת</button>
+            </div>
+
+            <button class="btn btn-terracotta btn-play btn-full" id="animateRevealBtn" type="button">
+              ▶ צפה במהפך (לפני → אחרי)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee / Craft Credentials -->
+    <div class="craft-bar">
+      <div class="container craft-bar-inner">
+        <span>דירוגי SKIN FADE מדויקים</span>
+        <span class="dot">•</span>
+        <span>עבודת מספריים ותער קלאסי</span>
+        <span class="dot">•</span>
+        <span>מגבת אדים חמה ועיצוב זקן</span>
+        <span class="dot">•</span>
+        <span>עמידה מדויקת בזמנים</span>
+      </div>
+    </div>
+
+    <!-- Editorial Service Ledger (NO invented prices!) -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="ledger-header">
+          <div>
+            <span class="section-eyebrow">SERVICE LEDGER • תפריט טיפולים</span>
+            <h2 class="section-title">כל תספורת היא עבודת יד.</h2>
+          </div>
+          <p class="section-note">
+            עובדים לפי מבנה הראש, צמיחת השיער והסגנון שלך — עם מכונות הקצה והחומרים המובילים, בלי למהר ובלי קיצורי דרך.
+          </p>
+        </div>
+
+        <div class="ledger-list">
+          <div class="ledger-row">
+            <div class="ledger-num">01</div>
+            <div class="ledger-body">
+              <h3>תספורת גברים ו-Skin Fade</h3>
+              <p>ייעוץ קצר לפי מבנה הראש, דירוג אפס/טייפר נקי ללא קווים, עבודת מספריים עליונה, ניקוי עורף בתער ועיצוב סופי.</p>
+            </div>
+            <div class="ledger-cta">
+              <button class="btn btn-line btn-sm book-service-btn" data-service="תספורת גברים ו-Skin Fade" type="button">קבע תור</button>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-num">02</div>
+            <div class="ledger-body">
+              <h3>קומבו תספורת + עיצוב זקן ומגבת חמה</h3>
+              <p>הטיפול המלא: תספורת מדויקת, פיסול ודירוג זקן סימטרי, קווי לחי וצוואר בתער, מגבת אדים חמה ושמן הזנה ארומטי.</p>
+            </div>
+            <div class="ledger-cta">
+              <button class="btn btn-ink btn-sm book-service-btn" data-service="קומבו תספורת + זקן ומגבת חמה" type="button">שריין קומבו</button>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-num">03</div>
+            <div class="ledger-body">
+              <h3>עיצוב ופיסול זקן קלאסי</h3>
+              <p>דירוג אורך הזקן, חיבור טבעי לפאות, ניקוי קווי לסת וצוואר בתער, אפטרשייב מרגיע ובלזם לריכוך הזקן.</p>
+            </div>
+            <div class="ledger-cta">
+              <button class="btn btn-line btn-sm book-service-btn" data-service="עיצוב ופיסול זקן קלאסי" type="button">קבע תור</button>
+            </div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-num">04</div>
+            <div class="ledger-body">
+              <h3>הכנת חתן / אירוע מיוחד</h3>
+              <p>סשן מוקפד לפני חתונה או אירוע חשוב — סבלנות מקסימלית, התאמה לסגנון הלבוש וגימור מושלם לצילומים.</p>
+            </div>
+            <div class="ledger-cta">
+              <button class="btn btn-line btn-sm book-service-btn" data-service="הכנת חתן / אירוע מיוחד" type="button">תיאום אישי</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Google Reviews -->
+    <section class="section section-ink" id="reviews">
+      <div class="container">
+        <div class="reviews-header">
+          <div>
+            <span class="section-eyebrow light">VERIFIED GOOGLE REVIEWS</span>
+            <h2 class="section-title light">מה הלקוחות כותבים בגוגל</h2>
+          </div>
+          <div class="google-score-box">
+            <span class="big-score" data-shop="rating">5.0</span>
+            <div>
+              <div class="score-stars">★★★★★</div>
+              <span class="score-count" data-shop="reviewCountText">144 ביקורות בגוגל</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Visit, Hours & Instant Booking -->
+    <section class="section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-details">
+          <span class="section-eyebrow">VISIT THE BARBERSHOP</span>
+          <h2 class="section-title">שעות פעילות ומיקום</h2>
+          <p class="visit-intro">
+            אין צורך באפליקציות מסובכות או המתנה על הקו — בוחרים זמן נוח ושולחים הודעה ישירה ל-<strong data-shop="ownerName">יובל</strong> בוואטסאפ.
+          </p>
+
+          <dl class="details-ledger">
+            <div class="detail-line">
+              <dt>כתובת</dt>
+              <dd data-shop="address">מעפילי אגוז 59, תל אביב-יפו</dd>
+            </div>
+            <div class="detail-line">
+              <dt>טלפון ווואטסאפ</dt>
+              <dd><a data-shop-tel href="tel:0545257090" data-shop="phoneFull">054-525-7090</a></dd>
+            </div>
+            <div class="detail-line">
+              <dt>שעות פעילות</dt>
+              <dd data-shop="hours">א׳–ה׳ 09:00–20:00 | ו׳ 09:00–16:00 | שבת סגור</dd>
+            </div>
+          </dl>
+
+          <div class="visit-buttons">
+            <button class="btn btn-forest btn-lg" id="openBookingFooter" type="button">קבע תור בוואטסאפ</button>
+            <a class="btn btn-line btn-lg" id="mapsNavBtn" href="#" target="_blank" rel="noopener">ניווט ב-Google Maps</a>
+          </div>
+        </div>
+
+        <div class="quick-book-card">
+          <div class="card-crest-row">
+            <span class="brand-crest dark" data-shop="monogram">HS</span>
+            <div>
+              <strong data-shop="name">HASAMPERA</strong>
+              <span data-shop="city">תל אביב</span>
+            </div>
+          </div>
+          <h3>פנוי השבוע?</h3>
+          <p>בחר מועד מועדף ונפתח הודעה מוכנה ישירות בוואטסאפ של המספרה.</p>
+
+          <div class="slot-grid">
+            <button class="slot-btn" data-slot="היום" type="button">פנוי היום?</button>
+            <button class="slot-btn" data-slot="מחר בבוקר" type="button">מחר בבוקר</button>
+            <button class="slot-btn" data-slot="מחר אחה״צ" type="button">מחר אחה״צ</button>
+            <button class="slot-btn" data-slot="יום שישי" type="button">יום שישי</button>
+          </div>
+
+          <div class="card-footnotes">
+            <span>תיאום ישיר מול <strong data-shop="ownerName">יובל</strong></span>
+            <span>ללא התחייבות</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong data-shop="footerBrand">HASAMPERA • מספרת גברים</strong>
+        <span data-shop="footerAddress">מעפילי אגוז 59, תל אביב-יפו</span>
+      </div>
+      <div class="footer-copy">© 2026 כל הזכויות שמורות</div>
+    </div>
+  </footer>
+
+  <button class="wa-fab" id="waFab" type="button" aria-label="קביעת תור בוואטסאפ">
+    <span>קביעת תור בוואטסאפ</span>
+  </button>
+
+  <!-- Direct WhatsApp Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeBookingModal" type="button" aria-label="סגור">✕</button>
+      <span class="section-eyebrow">DIRECT WHATSAPP BOOKING</span>
+      <h3 id="modalTitle">קביעת תור — <span data-shop="modalShopName">HASAMPERA</span></h3>
+      <p class="modal-sub">הפרטים עוברים ישר כהודעת וואטסאפ מסודרת ל-<span data-shop="ownerName">יובל</span>.</p>
+
+      <form id="bookingForm" class="booking-form">
+        <label class="field">
+          <span>השם שלך</span>
+          <input type="text" id="clientName" placeholder="למשל: איתי" required />
+        </label>
+
+        <label class="field">
+          <span>סגנון / טיפול</span>
+          <select id="clientService">
+            <option value="Skin Fade נקי">תספורת — Skin Fade נקי</option>
+            <option value="Textured Crop">תספורת — Textured Crop</option>
+            <option value="Buzz & Lineup">תספורת — Buzz &amp; Lineup</option>
+            <option value="Classic Part + זקן">תספורת — Classic Part + זקן</option>
+            <option value="קומבו תספורת + זקן ומגבת חמה">קומבו תספורת + זקן ומגבת חמה</option>
+            <option value="עיצוב ופיסול זקן קלאסי">עיצוב ופיסול זקן קלאסי</option>
+            <option value="הכנת חתן / אירוע מיוחד">הכנת חתן / אירוע מיוחד</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>מתי נוח לך?</span>
+          <select id="clientTime">
+            <option value="היום (אם פנוי)">היום (אם פנוי)</option>
+            <option value="מחר בבוקר">מחר בבוקר</option>
+            <option value="מחר אחה״צ / ערב">מחר אחה״צ / ערב</option>
+            <option value="יום שישי">יום שישי</option>
+            <option value="גמיש השבוע">גמיש השבוע</option>
+          </select>
+        </label>
+
+        <button class="btn btn-forest btn-lg btn-full" type="submit">
+          שלח בקשה בוואטסאפ ←
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/shops.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

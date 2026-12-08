@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>סדנת OCD Detailing — דיטיילינג, פוליש, נאנו ו-PPF בראשון לציון</title>
+  <meta name="description" content="סדנת OCD Detailing בראשון לציון (דרך המכבים 56) — דירוג 5.0 כוכבים. ציפוי נאנו קרמי, מדבקות הגנה PPF, פוליש והסרת שריטות וחידוש פנים הרכב ברמת מעבדה." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Sticky Luxury RTL Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">OCD</span>
+        <div>
+          <strong>OCD DETAILING</strong>
+          <small>מעבדת דיטיילינג • ראשון לציון</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">טיפולים והגנות</a>
+        <a href="#lab">חוויית המעבדה</a>
+        <a href="#compare">לפני ואחרי</a>
+        <a href="#reviews">ביקורות 5.0★</a>
+        <a href="#contact">מיקום ושעות</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:0527393345" class="phone-pill">📞 052-739-3345</a>
+        <button class="btn btn-primary btn-sm open-booking">תיאום טיפול</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO WITH INTERACTIVE 3D DIRTY-TO-CLEAN FERRARI WASH -->
+  <section id="top" class="hero">
+    <canvas id="hero-3d"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="rating-pill">
+          <span class="stars-inline">★★★★★</span>
+          <span>5.0 מושלם • 27 ביקורות בגוגל • דרך המכבים 56, ראשל"צ</span>
+        </div>
+
+        <h1 class="hero-title">
+          רמת דיטיילינג<br />
+          <span>אובססיבית</span><br />
+          עד הפרט האחרון.
+        </h1>
+
+        <p class="hero-sub">
+          ברוכים הבאים למעבדת <strong>OCD Detailing</strong> של אריה בראשון לציון. ציפוי נאנו קרמי מלא, מדבקות הגנה PPF, פוליש להסרת שריטות וחידוש פנים הרכב — עם עדכוני תמונות ווידאו שוטפים בוואטסאפ לאורך כל הטיפול.
+        </p>
+
+        <div class="hero-ctas">
+          <button class="btn btn-primary open-booking">קבל הצעת מחיר בוואטסאפ ←</button>
+          <a href="#services" class="btn btn-outline">לכל הטיפולים</a>
+        </div>
+
+        <div class="trust-bar">
+          <div>
+            <strong>5.0 ★</strong>
+            <span>27/27 ביקורות 5 כוכבים</span>
+          </div>
+          <div class="sep"></div>
+          <div>
+            <strong>10:00–22:00</strong>
+            <span>פתוח א'–ה' + שישי בוקר</span>
+          </div>
+          <div class="sep"></div>
+          <div>
+            <strong>PPF &amp; Nano</strong>
+            <span>ביצוע ברמת מעבדה</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Dirty-to-Clean Wash & Coating Lab -->
+      <div class="hero-3d-dock">
+        <div class="dock-card">
+          <div class="dock-head">
+            <span class="live-dot"></span>
+            <span id="wash-status-label">רכב מלוכלך • בוץ ואבק כביש</span>
+          </div>
+          <p class="dock-sub">לחץ לשטיפת קצף וציפוי נאנו בלייב על הפרארי — או גרור את הסליידר וסובב 360°:</p>
+
+          <div class="wash-cta-row">
+            <button id="wash-trigger-btn" class="btn btn-primary btn-sm" style="flex:1;">✦ שטיפת קצף ונאנו 9H</button>
+            <button id="dirty-reset-btn" class="btn btn-outline btn-sm" title="לכלך מחדש">↺ לכלך</button>
+          </div>
+
+          <div class="wash-slider-wrap" dir="ltr">
+            <span>מלוכלך</span>
+            <input type="range" id="wash-slider" min="0" max="100" value="0" aria-label="התקדמות השטיפה" />
+            <span>ברק 9H</span>
+          </div>
+
+          <div class="finish-switch" id="finish-switch">
+            <button class="finish-btn active" data-finish="rosso">אדום נאנו 9H</button>
+            <button class="finish-btn" data-finish="ceramic">שחור מראה 9H</button>
+            <button class="finish-btn" data-finish="stealth">PPF מט Stealth</button>
+          </div>
+          <div id="finish-caption" class="finish-caption">
+            <strong>אדום נאנו 9H:</strong> ברק מראה עמוק שנחשף מתחת לבוץ ומגן מפני השמש הישראלית.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES & CUSTOM QUOTE BY VEHICLE SIZE -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">שירותי המעבדה</span>
+        <h2>בחר סוג רכב <span>ותאם טיפול מדויק</span></h2>
+        <p>כל רכב נבדק אישית מול אריה כדי להתאים את הפתרון המדויק למצב הצבע — בלי קיצורי דרך ובלי עבודה חפיפניקית.</p>
+      </div>
+
+      <div class="vehicle-switcher" role="group" aria-label="סוג רכב">
+        <button class="veh-btn active" data-size="sedan">פרטי / קופה</button>
+        <button class="veh-btn" data-size="suv">ג'יפון / SUV</button>
+        <button class="veh-btn" data-size="large">רכב יוקרה / ספורט</button>
+      </div>
+
+      <div class="packages-grid">
+        <article class="pkg-card">
+          <div class="pkg-top">
+            <span class="pkg-tag">הסרת שריטות ותיקון צבע</span>
+            <h3>פוליש רב-שלבי והסרת שריטות</h3>
+            <div class="pkg-quote-badge">הצעת מחיר בהתאמה אישית</div>
+            <span class="pkg-time" data-sedan="⏱ אבחון אישי • פרטי / קופה" data-suv="⏱ אבחון אישי • ג'יפון / SUV" data-large="⏱ אבחון אישי • רכב יוקרה / ספורט">⏱ אבחון אישי • פרטי / קופה</span>
+          </div>
+          <ul class="pkg-list">
+            <li>✓ אבחון מקצועי של שריטות, סווירלים וסימני שטיפה</li>
+            <li>✓ ניקוי עמוק, פלסטלינה והסרת מתכות מהצבע</li>
+            <li>✓ פוליש מכונה רב-שלבי להחזרת עומק וברק מקורי</li>
+            <li>✓ הסבר מפורט מראש על מה שניתן להסיר ב-100%</li>
+          </ul>
+          <button class="btn btn-outline open-booking" data-pkg="פוליש והסרת שריטות" style="width:100%;">
+            ייעוץ והצעת מחיר ←
+          </button>
+        </article>
+
+        <article class="pkg-card featured">
+          <div class="popular-badge">הטיפול המבוקש ביותר</div>
+          <div class="pkg-top">
+            <span class="pkg-tag">הגנה ארוכת טווח • ברק מראה</span>
+            <h3>פוליש + ציפוי נאנו קרמי מלא</h3>
+            <div class="pkg-quote-badge">הצעת מחיר מיידית בוואטסאפ</div>
+            <span class="pkg-time" data-sedan="⏱ ביצוע במעבדה • פרטי / קופה" data-suv="⏱ ביצוע במעבדה • ג'יפון / SUV" data-large="⏱ ביצוע במעבדה • רכב יוקרה / ספורט">⏱ ביצוע במעבדה • פרטי / קופה</span>
+          </div>
+          <ul class="pkg-list">
+            <li>✓ הכנת צבע קפדנית ופוליש לברק מקסימלי לפני היישום</li>
+            <li>✓ ציפוי נאנו איכותי שמחזיק לאורך זמן גם אחרי חודשים</li>
+            <li>✓ דחיית מים ולכלוך (אפקט הידרופובי) ושטיפה קלה בהרבה</li>
+            <li>✓ הגנה מהשמש הישראלית, לשלשת ציפורים ודהיית לכה</li>
+            <li>✓ עדכוני תמונות ווידאו שוטפים לוואטסאפ לאורך כל התהליך</li>
+          </ul>
+          <button class="btn btn-primary open-booking" data-pkg="פוליש וציפוי נאנו מלא" style="width:100%;">
+            תיאום פוליש ונאנו עם אריה ←
+          </button>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-top">
+            <span class="pkg-tag">הגנה פיזית מקסימלית</span>
+            <h3>מדבקות הגנה PPF + חידוש פנים</h3>
+            <div class="pkg-quote-badge">מותאם לחזית / רכב מלא</div>
+            <span class="pkg-time" data-sedan="⏱ עיטוף מדויק • פרטי / קופה" data-suv="⏱ עיטוף מדויק • ג'יפון / SUV" data-large="⏱ עיטוף מדויק • רכב יוקרה / ספורט">⏱ עיטוף מדויק • פרטי / קופה</span>
+          </div>
+          <ul class="pkg-list">
+            <li>✓ עיטוף PPF שקוף או מט להגנה מאבנים, שפשופים ושריטות</li>
+            <li>✓ אפשרות למכסה מנוע, חזית מלאה או עיטוף רכב שלם</li>
+            <li>✓ חידוש יסודי וניקוי עמוק לתא הנוסעים, עור ופלסטיקה</li>
+            <li>✓ מסירת רכב במצב חדש לגמרי עד הפרט הקטן ביותר</li>
+          </ul>
+          <button class="btn btn-outline open-booking" data-pkg="מדבקות PPF וחידוש פנים" style="width:100%;">
+            קבל הצעת מחיר ל-PPF ←
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LAB EXPERIENCE (Authentic details from real Google reviews!) -->
+  <section id="lab" class="section section-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">למה לקוחות חוזרים לאריה</span>
+        <h2>לא עוד שטיפה. <span>חוויית מעבדה מלאה.</span></h2>
+      </div>
+      <div class="lab-grid">
+        <article class="lab-card">
+          <div class="lab-num">01</div>
+          <h3>שקיפות מלאה והסבר מפורט</h3>
+          <p>כבר בהגעה לסדנה מקבלים הסבר מקצועי בפרוטרוט על כל שלב בתהליך — בלי הפתעות ובלי אותיות קטנות.</p>
+        </article>
+        <article class="lab-card">
+          <div class="lab-num">02</div>
+          <h3>עדכוני תמונות ווידאו לוואטסאפ</h3>
+          <p>בזמן שהרכב במעבדה, אתם מקבלים עדכונים שוטפים בתמונות ובווידאו ישירות לוואטסאפ בכל שלב של העבודה.</p>
+        </article>
+        <article class="lab-card">
+          <div class="lab-num">03</div>
+          <h3>עמדת סימולטור נהיגה בסדנה</h3>
+          <p>באים למסירה באווירה מעולה, נהנים מנהיגת סימולטור במקום לקינוח — ויוצאים עם רכב שנראה חדש מהניילון.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BEFORE / AFTER PAINT COMPARISON -->
+  <section id="compare" class="section">
+    <div class="container compare-grid">
+      <div class="compare-copy">
+        <span class="eyebrow">הבדל שרואים בעין</span>
+        <h2>השמש והשטיפות שוחקות את הצבע.<br /><span>אנחנו מחזירים את המראה.</span></h2>
+        <p>
+          גרור את הסליידר כדי להמחיש את ההבדל בין לכה מלאה בסווירלים ודהייה — לבין גימור פוליש ונאנו קרמי שמחזיק לאורך זמן גם אחרי חודשים על הכביש.
+        </p>
+        <button class="btn btn-primary open-booking">שלח לאריה תמונה של הרכב ←</button>
+      </div>
+
+      <div class="ba-wrapper" id="ba-slider" dir="ltr">
+        <div class="ba-layer ba-after">
+          <div class="ba-gloss-surface">
+            <div class="ba-reflection-bar"></div>
+            <div class="ba-droplets"></div>
+            <span class="ba-label after-label">אחרי • נאנו 9H מראה</span>
+          </div>
+        </div>
+        <div class="ba-layer ba-before" id="ba-before-layer">
+          <div class="ba-swirl-surface">
+            <span class="ba-label before-label">לפני • שריטות וסווירלים</span>
+          </div>
+        </div>
+        <div class="ba-handle" id="ba-handle" aria-label="גרור להשוואה">
+          <span>↔</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL VERIFIED HEBREW GOOGLE REVIEWS -->
+  <section id="reviews" class="section section-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">ביקורות אמיתיות מ-GOOGLE</span>
+        <h2>5.0 כוכבים. <span>27 לקוחות מרוצים.</span></h2>
+        <p>מה אומרים לקוחות שכבר הפקידו את הרכב שלהם במעבדה של אריה בראשון לציון:</p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-quote">
+            "החלטתי לחנות את הרכב שלי במעבדה של אריה — בשביל לצפות בננו את כל הרכב, לצפות במדבקת PPF על מכסה המנוע, ולחדש את פנים הרכב. קיבלתי חוויה מלאה, עדכונים שוטפים של תמונות ווידאו לוואטסאפ, נהיגת סימולטור לקינוח ומסירת רכב במצב חדש לגמרי. רמת הביצוע מדהימה עד הפרטים הכי קטנים!"
+          </p>
+          <div class="rev-author">
+            <strong>Reuven Chacha</strong>
+            <span>ביקורת מאומתת בגוגל • 5.0 ★</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-quote">
+            "שמתי את הרכב לפוליש ונאנו, יכול להגיד שאחרי ששמתי את הרכב בעבר בסדנאות מוכרות, אצל אריה האוטו יצא הכי מושלם מכולם — גם כשהאוטו יוצא ממנו וגם אחרי תקופה ארוכה האפקט עוד קיים על הרכב, פשוט תענוג!"
+          </p>
+          <div class="rev-author">
+            <strong>Adiel M</strong>
+            <span>ביקורת מאומתת בגוגל • 5.0 ★</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-quote">
+            "יצרתי קשר עם אריה לגבי כמה שריטות ברכב. אריה היה אדיב ומקצועי, והציע פתרון להסרת השריטות. ממליץ בחום לפנות אליו, והלוואי וכל בעלי המקצוע בתחום היו כמוהו."
+          </p>
+          <div class="rev-author">
+            <strong>Itay Zucker</strong>
+            <span>ביקורת מאומתת בגוגל • 5.0 ★</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION & HOURS -->
+  <section id="contact" class="section">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <span class="eyebrow">בואו לבקר במעבדה</span>
+        <h2>סדנת OCD Detailing <span>ראשון לציון</span></h2>
+        <p class="contact-desc">
+          דרך המכבים 56, ראשון לציון — גישה נוחה מכל אזור המרכז והשפלה. שלחו תמונה של הרכב או השריטה בוואטסאפ וקבלו מענה אישי ומקצועי מאריה.
+        </p>
+
+        <div class="contact-actions">
+          <a href="https://wa.me/972527393345" target="_blank" rel="noopener" class="btn btn-primary">💬 שלח הודעה לאריה בוואטסאפ</a>
+          <a href="tel:0527393345" class="btn btn-outline">📞 חייג 052-739-3345</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>שעות פעילות ופרטים</h3>
+        <div class="info-row"><span>ראשון – חמישי</span><strong>10:00 – 22:00</strong></div>
+        <div class="info-row"><span>יום שישי</span><strong>09:30 – 15:00</strong></div>
+        <div class="info-row"><span>שבת</span><strong>סגור</strong></div>
+        <div class="info-row"><span>כתובת</span><strong>דרך המכבים 56, ראשון לציון</strong></div>
+        <div class="info-row"><span>טלפון / וואטסאפ</span><strong dir="ltr">052-739-3345</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 סדנת OCD Detailing — דרך המכבים 56, ראשון לציון</span>
+      <span>דירוג 5.0 ★ בגוגל • פוליש, ציפוי נאנו, PPF ודיטיילינג</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bar">
+    <a href="tel:0527393345" class="btn btn-outline btn-sm">📞 חיוג</a>
+    <button class="btn btn-primary btn-sm open-booking" style="flex:1;">💬 הצעת מחיר בוואטסאפ</button>
+  </div>
+
+  <!-- 30-SECOND WHATSAPP QUOTE MODAL -->
+  <div id="booking-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <button id="close-modal" class="modal-close" aria-label="סגור">✕</button>
+      <span class="eyebrow">תיאום מהיר מול אריה</span>
+      <h3>בקשת הצעת מחיר / טיפול</h3>
+      <form id="booking-form" class="book-form">
+        <div class="form-row">
+          <label>
+            <span>סוג הטיפול</span>
+            <select id="b-pkg">
+              <option>פוליש והסרת שריטות</option>
+              <option selected>פוליש וציפוי נאנו מלא</option>
+              <option>מדבקות PPF וחידוש פנים</option>
+              <option>ייעוץ כללי / טיפול משולב</option>
+            </select>
+          </label>
+          <label>
+            <span>גודל רכב</span>
+            <select id="b-size">
+              <option>פרטי / קופה</option>
+              <option>ג'יפון / SUV</option>
+              <option>רכב יוקרה / ספורט</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>דגם הרכב ושנה</span>
+          <input type="text" id="b-car" placeholder="לדוגמה: מרצדס A250 2023 / טסלה מודל 3" required />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>השם שלך</span>
+            <input type="text" id="b-name" placeholder="ישראל ישראלי" required />
+          </label>
+          <label>
+            <span>מתי נוח להגיע?</span>
+            <select id="b-time">
+              <option>השבוע</option>
+              <option>שבוע הבא</option>
+              <option>רק בירור מחיר כרגע</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">שלח לאריה בוואטסאפ ←</button>
+      </form>
+
+      <div id="booking-done" class="book-done hidden">
+        <div class="done-check">✓</div>
+        <h4>ההודעה מוכנה לשליחה!</h4>
+        <p id="booking-summary"></p>
+        <a id="wa-link" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+          💬 פתח וואטסאפ מול אריה (052-739-3345)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/hero3d.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

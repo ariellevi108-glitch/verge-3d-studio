@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERGE 3D STUDIO — Interactive WebGL &amp; 3D Product Websites</title>
+  <meta name="description" content="Awwwards-grade interactive 3D websites, scroll-driven product stories, and live 3D configurators built for ambitious e-commerce brands and startups." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen Interactive 3D Liquid-Gold Sculpture Canvas -->
+  <canvas id="agency-webgl"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><span id="brand-name">VERGE</span> <small id="brand-suffix">3D STUDIO</small></a>
+      <nav class="nav-links">
+        <a href="#work">Selected Work</a>
+        <a href="#why-3d">Why 3D</a>
+        <a href="#pricing">Packages</a>
+        <a href="#process">Process</a>
+      </nav>
+      <button class="btn btn-gold btn-sm open-inquiry">Free 3D Concept →</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="container hero-content">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span id="availability-text">ACCEPTING 2 NEW CLIENTS FOR THIS MONTH</span>
+      </div>
+      <h1 class="hero-title">
+        Stop Selling Luxury Products<br />
+        on <em>Boring 2D</em> Templates.
+      </h1>
+      <p class="hero-sub" id="hero-tagline">
+        We craft Apple-grade 3D interactive websites, scroll-driven product stories, and real-time 3D configurators that run at 60 FPS and make your brand impossible to ignore.
+      </p>
+      <div class="hero-cta-row">
+        <button class="btn btn-gold open-inquiry">Get a Free 48h 3D Preview</button>
+        <a href="#work" class="btn btn-ghost">Explore Live 3D Demos ↓</a>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric">
+          <strong>60 FPS</strong>
+          <span>Mobile &amp; Desktop WebGL</span>
+        </div>
+        <div class="metric">
+          <strong>7–14 Days</strong>
+          <span>Concept to Live Launch</span>
+        </div>
+        <div class="metric">
+          <strong>$0 Risk</strong>
+          <span>See Your 3D Preview First</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE INTERACTIVE PORTFOLIO -->
+  <section id="work" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">01 — LIVE INTERACTIVE DEMOS</span>
+        <h2>Don't Take Our Word For It.<br /><span>Touch the Work.</span></h2>
+        <p>Every project below is running live in real-time WebGL right inside your browser—no fake videos or renders.</p>
+      </div>
+
+      <!-- Featured Flagship Card -->
+      <article class="flagship-card">
+        <div class="flagship-info">
+          <div class="card-badge">FLAGSHIP 3D CONFIGURATOR • LUXURY HOROLOGY</div>
+          <h3>AURELIA CHRONO — Calibre A-01</h3>
+          <p>
+            A 5-chapter Awwwards-grade 3D launch site featuring a real-time mechanical skeleton watch, custom dark-studio PMREM softbox reflections, Fresnel sapphire crystal, scroll-driven 8-layer Exploded View, and a live 360° material &amp; dial configurator.
+          </p>
+          <div class="tech-pills">
+            <span>Three.js r186</span>
+            <span>Custom GLSL Shaders</span>
+            <span>PMREM Studio</span>
+            <span>Lenis + GSAP</span>
+            <span>360° Configurator</span>
+          </div>
+          <div class="card-actions">
+            <a id="demo-watch-link" href="../track-3-awwwards-3d-site/" target="_blank" rel="noopener" class="btn btn-gold">
+              Launch Live 3D Experience ↗
+            </a>
+            <button class="btn btn-ghost open-inquiry" data-tier="Awwwards 3D Scrollytelling ($3,200)">
+              Build One For My Brand
+            </button>
+          </div>
+        </div>
+        <div class="flagship-visual">
+          <div class="visual-frame">
+            <div class="vf-top">
+              <span>LIVE WEBGL PREVIEW</span>
+              <span class="vf-fps">60 FPS • HDRI</span>
+            </div>
+            <div class="vf-center">
+              <div class="vf-ring"></div>
+              <div class="vf-ring vf-ring-2"></div>
+              <div class="vf-label">
+                <strong>AURELIA</strong>
+                <span>8-LAYER EXPLODED VIEW</span>
+              </div>
+            </div>
+            <div class="vf-bottom">
+              <span>4 Case Finishes</span>
+              <span>4 Sunburst Dials</span>
+              <span>3D Hotspots</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Secondary Live Demos -->
+      <div class="work-grid">
+        <article class="work-card">
+          <div class="card-badge">3D FRAGRANCE STUDIO • REAL-TIME SPRAY &amp; AURA</div>
+          <h3>COMMODITY — 3D Scent Space™</h3>
+          <p>Interactive 3D glass flacon experience letting buyers compare Personal, Expressive &amp; Bold projection live with a 3D atomizer mist spray.</p>
+          <div class="tech-pills">
+            <span>Optical 3D Glass</span>
+            <span>Mist Particles</span>
+            <span>Live Editions</span>
+          </div>
+          <a id="demo-perfume-link" href="./work/commodity-3d/" target="_blank" rel="noopener" class="text-link">
+            Launch 3D Fragrance Demo ↗
+          </a>
+        </article>
+
+        <article class="work-card">
+          <div class="card-badge">CONVERSION BRAND SITE • HOSPITALITY &amp; GROOMING</div>
+          <h3>CROWN &amp; BLADE — Luxury Lounge</h3>
+          <p>High-converting dark editorial brand showcase with interactive 60-second online reservation flow and instant WhatsApp booking handoff.</p>
+          <div class="tech-pills">
+            <span>Editorial UI</span>
+            <span>Mobile Sticky CTA</span>
+            <span>Instant Booking</span>
+          </div>
+          <a id="demo-barber-link" href="./work/crown-blade/" target="_blank" rel="noopener" class="text-link">
+            Open Live Demo ↗
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY 3D CONVERTS -->
+  <section id="why-3d" class="section section-glass">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">02 — THE UNFAIR ADVANTAGE</span>
+        <h2>Why Top Brands Switch to <span>3D Web</span></h2>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="p-num">01</div>
+          <h3>Instant Perceived Authority</h3>
+          <p>Visitors judge your brand in 0.4 seconds. A custom WebGL product stage makes a new DTC brand or AI startup look like a $100M market leader.</p>
+        </div>
+        <div class="pillar">
+          <div class="p-num">02</div>
+          <h3>Interactive Product Confidence</h3>
+          <p>Letting buyers rotate, zoom, explode layers, and swap finishes in real time keeps users engaged 3× longer and reduces product hesitation.</p>
+        </div>
+        <div class="pillar">
+          <div class="p-num">03</div>
+          <h3>Engineered for 60 FPS Speed</h3>
+          <p>We bake studio lighting into PMREM maps, compress GLB models with Draco, and damp scroll timelines so your site feels silky-fast even on mobile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTIZED PRICING -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">03 — TRANSPARENT PACKAGES</span>
+        <h2>Fixed Pricing. <span>Zero Agency Fluff.</span></h2>
+        <p>Big creative agencies charge $25,000+ and take 4 months. We deliver Awwwards-level WebGL in 1–3 weeks at a fraction of the cost.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="tier-tag">STARTER LAUNCH</div>
+          <h3>3D Hero Landing Page</h3>
+          <div class="price">$1,490<span> / one-time</span></div>
+          <p class="tier-desc">Ideal for product drops, SaaS startups, and high-ticket service brands needing an unforgettable first impression.</p>
+          <ul class="feat-list">
+            <li>✓ Interactive 3D Hero Scene (Mouse &amp; Scroll)</li>
+            <li>✓ Custom Dark/Light Studio Lighting (PMREM)</li>
+            <li>✓ Conversion-Focused Copy &amp; Lead Capture</li>
+            <li>✓ 60 FPS Mobile &amp; Desktop Optimization</li>
+            <li>✓ Delivered in 7 Days</li>
+          </ul>
+          <button class="btn btn-ghost open-inquiry" data-tier="3D Hero Landing Page ($1,490)" style="width:100%;">
+            Request 3D Preview
+          </button>
+        </article>
+
+        <article class="price-card featured">
+          <div class="tier-tag gold-tag">MOST POPULAR • APPLE STYLE</div>
+          <h3>3D Scrollytelling Flagship</h3>
+          <div class="price">$3,200<span> / one-time</span></div>
+          <p class="tier-desc">Full cinematic scroll-driven 3D story like our Aurelia Chrono showcase—built to win press, virality, and buyers.</p>
+          <ul class="feat-list">
+            <li>✓ 5-Chapter Lenis + GSAP Master Choreography</li>
+            <li>✓ Scroll-Driven Exploded View &amp; 3D Hotspots</li>
+            <li>✓ Custom GLSL Background Shader &amp; Bloom</li>
+            <li>✓ GLB/Draco 3D Product Model Integration</li>
+            <li>✓ Delivered in 14 Days + Full Ownership</li>
+          </ul>
+          <button class="btn btn-gold open-inquiry" data-tier="3D Scrollytelling Flagship ($3,200)" style="width:100%;">
+            Book Free 48h Concept →
+          </button>
+        </article>
+
+        <article class="price-card">
+          <div class="tier-tag">E-COMMERCE POWERHOUSE</div>
+          <h3>Live 3D Configurator</h3>
+          <div class="price">$5,500+<span> / one-time</span></div>
+          <p class="tier-desc">For DTC brands selling watches, sneakers, furniture, jewelry, bottles, or hardware with customizable options.</p>
+          <ul class="feat-list">
+            <li>✓ Full 360° Interactive Orbit &amp; Camera Presets</li>
+            <li>✓ Real-Time Material, Color &amp; Part Swapping</li>
+            <li>✓ Live Dynamic Pricing &amp; Cart / Lead Handoff</li>
+            <li>✓ Shopify / WooCommerce / Custom Embed Ready</li>
+            <li>✓ Delivered in 21 Days</li>
+          </ul>
+          <button class="btn btn-ghost open-inquiry" data-tier="Live 3D Configurator ($5,500+)" style="width:100%;">
+            Discuss Your Product
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISK-REVERSAL PROCESS -->
+  <section id="process" class="section section-glass">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">04 — ZERO-RISK WORKFLOW</span>
+        <h2>How We Go From Idea to <span>Live 3D Site</span></h2>
+      </div>
+      <div class="process-grid">
+        <div class="step-card">
+          <span>STEP 01 • 48 HOURS</span>
+          <h3>Free Interactive Concept</h3>
+          <p>Send us your product link or idea. Within 48 hours we send you a live interactive 3D teaser link—before you pay a cent.</p>
+        </div>
+        <div class="step-card">
+          <span>STEP 02 • 7–14 DAYS</span>
+          <h3>Design, WebGL &amp; Polish</h3>
+          <p>Love the direction? We lock the scope with a 50% milestone, craft the full shaders, scroll choreography, and 60 FPS mobile tuning.</p>
+        </div>
+        <div class="step-card">
+          <span>STEP 03 • LAUNCH DAY</span>
+          <h3>Deploy &amp; Full Ownership</h3>
+          <p>We connect your domain, optimize SEO &amp; load speed, and hand over 100% of the clean source code with zero monthly retainer fees.</p>
+        </div>
+      </div>
+
+      <div class="bottom-cta">
+        <h2>Ready to Make Your Competitors Look Outdated?</h2>
+        <p>Claim one of our 2 remaining spots this month and get a free 48-hour 3D hero concept for your brand.</p>
+        <button class="btn btn-gold open-inquiry">Claim My Free 3D Concept →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="footer-copy">© 2026 VERGE 3D STUDIO. All rights reserved.</span>
+      <a id="footer-email" href="mailto:hello@verge3dstudio.com">hello@verge3dstudio.com</a>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE PROJECT ESTIMATOR & INQUIRY MODAL -->
+  <div id="inquiry-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <button id="close-modal" class="modal-close" aria-label="Close">✕</button>
+      <span class="eyebrow">FREE 48-HOUR 3D CONCEPT</span>
+      <h3>Start Your 3D Project</h3>
+      <form id="inquiry-form" class="inquiry-form">
+        <label>
+          <span>Selected Package</span>
+          <select id="inq-tier">
+            <option>3D Hero Landing Page ($1,490)</option>
+            <option selected>3D Scrollytelling Flagship ($3,200)</option>
+            <option>Live 3D Configurator ($5,500+)</option>
+            <option>Custom / Not Sure Yet</option>
+          </select>
+        </label>
+        <label>
+          <span>Your Name</span>
+          <input type="text" id="inq-name" placeholder="Alex Carter" required />
+        </label>
+        <label>
+          <span>Brand / Product Website (or Instagram)</span>
+          <input type="text" id="inq-brand" placeholder="https://yourbrand.com" required />
+        </label>
+        <label>
+          <span>What product or service are we showcasing in 3D?</span>
+          <textarea id="inq-notes" rows="3" placeholder="e.g., Luxury titanium water bottle, AI hardware device, sneaker drop..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Generate Instant Brief →</button>
+      </form>
+
+      <div id="inquiry-ready" class="inquiry-ready hidden">
+        <div class="ok-badge">✓ Brief Ready</div>
+        <p>Choose how you'd like to send your brief and claim your free 48h 3D concept:</p>
+        <div class="ready-actions">
+          <a id="send-wa" href="#" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;">Send via WhatsApp ↗</a>
+          <a id="send-mail" href="#" class="btn btn-ghost" style="width:100%;">Send via Email ✉</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script type="module" src="js/agency3d.js"></script>
+</body>
+</html>

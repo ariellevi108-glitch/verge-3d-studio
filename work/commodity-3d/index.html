@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMMODITY — Interactive 3D Scent Space™ Concept</title>
+  <meta name="description" content="Interactive 3D Scent Space showcase for Commodity Fragrances — compare Personal, Expressive, and Bold projection in real-time WebGL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <div class="pre-brand">C O M M O D I T Y</div>
+      <div class="pre-bar-wrap"><div class="pre-bar"></div></div>
+      <div class="pre-sub">PREPARING 3D SCENT SPACE™</div>
+    </div>
+  </div>
+
+  <!-- Top Progress Line -->
+  <div class="progress-bar"><div id="scroll-progress" class="progress-fill"></div></div>
+
+  <!-- Fixed Full-Viewport WebGL Stage -->
+  <canvas id="webgl"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- 3D Projected Hotspots (Exploded Atomizer chapter) -->
+  <div id="hotspots-layer" class="hotspots-layer" aria-hidden="true">
+    <div id="hs-cap" class="hotspot">
+      <span class="hs-dot"></span>
+      <div class="hs-card">
+        <strong>WEIGHTED MAGNETIC CAP</strong>
+        <span>Precision Acoustic Click</span>
+      </div>
+    </div>
+    <div id="hs-atomizer" class="hotspot">
+      <span class="hs-dot"></span>
+      <div class="hs-card">
+        <strong>MICRO-MIST ATOMIZER</strong>
+        <span>Ultra-Fine Diffusion Collar</span>
+      </div>
+    </div>
+    <div id="hs-liquid" class="hotspot">
+      <span class="hs-dot"></span>
+      <div class="hs-card">
+        <strong>100 ML HEAVY FLACON</strong>
+        <span>Optical Thick-Walled Glass</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <a href="#ch-hero" class="brand">COMMODITY <span>3D CONCEPT</span></a>
+    <div class="chapter-pill">
+      <span id="ch-num">01</span><span>/04</span>
+      <strong id="ch-label">SCENT SPACE™</strong>
+    </div>
+    <a href="#ch-studio" class="top-cta">Try Scent Space →</a>
+  </header>
+
+  <!-- Vertical Side Navigation Dots -->
+  <nav class="side-nav" aria-label="Chapters">
+    <button class="side-dot active" data-target="#ch-hero" data-label="01 Intro"></button>
+    <button class="side-dot" data-target="#ch-craft" data-label="02 Flacon"></button>
+    <button class="side-dot" data-target="#ch-explode" data-label="03 Atomizer"></button>
+    <button class="side-dot" data-target="#ch-studio" data-label="04 Scent Space"></button>
+  </nav>
+
+  <div id="drag-hint" class="drag-hint">↔ DRAG TO ORBIT 360° • SWITCH SCENT SPACE LIVE</div>
+
+  <!-- Scroll Chapters -->
+  <main class="scroll-root">
+    <!-- 01 HERO -->
+    <section id="ch-hero" class="chapter">
+      <div class="ch-inner">
+        <div class="eyebrow">INTERACTIVE 3D CONCEPT FOR COMMODITY FRAGRANCES</div>
+        <h1 class="hero-title">
+          Choose Your<br />
+          <em>Scent Space™</em><br />
+          in Real Time.
+        </h1>
+        <p class="lead">
+          Static 2D photos can't show how a fragrance projects in the air. Experience Personal, Expressive, and Bold projection live in 3D before you buy.
+        </p>
+        <div class="hero-stats">
+          <div><span>3 PROJECTIONS</span><strong>− Personal / Expressive / + Bold</strong></div>
+          <div><span>VOLUME</span><strong>100 ml • $145</strong></div>
+        </div>
+      </div>
+      <div class="scroll-cue">
+        <span>SCROLL TO EXPERIENCE</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 02 ARCHITECTURE -->
+    <section id="ch-craft" class="chapter">
+      <div class="ch-inner right-align">
+        <div class="eyebrow">02 — ARCHITECTURAL GLASS</div>
+        <h2 class="sec-title">Monolithic Form.<br />Pure Concentration.</h2>
+        <p class="body-copy">
+          Every bottle is weighted in optical crystal glass with a tactile cotton-paper label. Rotate and inspect the refraction, internal meniscus, and signature minimalist finish.
+        </p>
+        <ul class="specs">
+          <li><span>Glass Silhouette</span><strong>Heavy Cylindrical Block</strong></li>
+          <li><span>Cap Mechanism</span><strong>Weighted Magnetic Lock</strong></li>
+          <li><span>Concentration</span><strong>Eau de Parfum (100 ml)</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 EXPLODED ATOMIZER -->
+    <section id="ch-explode" class="chapter chapter-explode">
+      <div class="ch-inner top-center">
+        <div class="eyebrow">03 — DECONSTRUCTED ATOMIZER</div>
+        <h2 class="sec-title">Engineered for the Mist.</h2>
+        <p class="body-copy center-copy">
+          Scroll to levitate the magnetic cap and reveal the machined aluminum diffusion collar beneath.
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 INTERACTIVE SCENT SPACE STUDIO -->
+    <section id="ch-studio" class="chapter">
+      <div class="studio-layout">
+        <div class="studio-spacer"></div>
+        <aside class="studio-panel">
+          <div class="eyebrow">04 — LIVE SCENT SPACE™ STUDIO</div>
+          <h2 id="ui-title" class="studio-title">MILK — Expressive</h2>
+          <p id="ui-family" class="studio-family">Warm Gourmand • Lactonic Wood</p>
+
+          <!-- Fragrance Selector -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>SELECT FRAGRANCE</span>
+              <strong id="ui-price">$145 • 100 ML</strong>
+            </div>
+            <div class="seg-row" id="frag-btns">
+              <button class="seg-btn active" data-frag="milk">MILK</button>
+              <button class="seg-btn" data-frag="gold">GOLD</button>
+              <button class="seg-btn" data-frag="book">BOOK</button>
+            </div>
+          </div>
+
+          <!-- Scent Space Selector (The Signature Feature!) -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>PROJECTION (SCENT SPACE)</span>
+              <strong id="ui-radius">Balanced • Signature Trail</strong>
+            </div>
+            <div class="seg-row" id="space-btns">
+              <button class="seg-btn" data-space="personal">− PERSONAL</button>
+              <button class="seg-btn active" data-space="expressive">EXPRESSIVE</button>
+              <button class="seg-btn" data-space="bold">+ BOLD</button>
+            </div>
+          </div>
+
+          <!-- Scent Notes -->
+          <div class="notes-wrap">
+            <span class="notes-title">KEY NOTES</span>
+            <div id="ui-notes" class="notes-pills"></div>
+            <p id="ui-desc" class="notes-desc"></p>
+          </div>
+
+          <!-- Interactive 3D Actions -->
+          <div class="action-row">
+            <button id="spray-btn" class="spray-btn">✦ Test Atomizer Spray</button>
+            <button id="reset-btn" class="ghost-btn">↺ Reset</button>
+          </div>
+
+          <div class="pitch-footer">
+            Interactive 3D Concept Pitch crafted by <strong>VERGE 3D STUDIO</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

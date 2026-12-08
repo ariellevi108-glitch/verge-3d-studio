@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA CHRONO — Calibre A-01 | Interactive 3D Experience</title>
+  <meta name="description" content="An Awwwards-grade 3D scrollytelling showcase & live bespoke timepiece configurator powered by Three.js, Custom PMREM Studio Lightformers, GLSL Shaders, Lenis, and GSAP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Luxury Preloader Curtain -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">AURELIA <span>GENÈVE</span></div>
+      <div class="preloader-track"><div class="preloader-bar"></div></div>
+      <div class="preloader-sub">CALIBRATING 3D STUDIO</div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="progress-bar"><div id="scroll-progress" class="progress-fill"></div></div>
+
+  <!-- Fixed Full-Viewport 3D WebGL Stage -->
+  <canvas id="webgl"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- 3D-Projected Live Hotspots (visible during Exploded View) -->
+  <div id="hotspots-layer" class="hotspots-layer" aria-hidden="true">
+    <div id="hs-crystal" class="hotspot">
+      <span class="hs-dot"></span>
+      <div class="hs-card">
+        <strong>SAPPHIRE DOME</strong>
+        <span>IOR 1.77 • Fresnel AR Coating</span>
+      </div>
+    </div>
+    <div id="hs-movement" class="hotspot">
+      <span class="hs-dot"></span>
+      <div class="hs-card">
+        <strong>CALIBRE A-01</strong>
+        <span>28,800 vph • Exposed Brass Gears</span>
+      </div>
+    </div>
+    <div id="hs-case" class="hotspot">
+      <span class="hs-dot"></span>
+      <div class="hs-card">
+        <strong>GRADE 5 ARCHITECTURE</strong>
+        <span>41mm Brushed &amp; Engraved Tachymeter</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Luxury Header -->
+  <header class="topbar">
+    <a href="#chapter-hero" class="logo">AURELIA<span>GENÈVE</span></a>
+    <div class="chapter-indicator">
+      <span id="chapter-num">01</span>
+      <span class="sep">/</span>
+      <span>05</span>
+      <span id="chapter-name" class="chapter-label">INTRODUCTION</span>
+    </div>
+    <a href="#chapter-config" class="nav-cta">Configure</a>
+  </header>
+
+  <!-- Vertical Chapter Navigation Dots -->
+  <nav class="side-nav" aria-label="Chapters">
+    <button class="side-dot active" data-target="#chapter-hero" data-label="01 Intro" aria-label="Intro"></button>
+    <button class="side-dot" data-target="#chapter-craft" data-label="02 Craft" aria-label="Craftsmanship"></button>
+    <button class="side-dot" data-target="#chapter-explode" data-label="03 Calibre" aria-label="Exploded View"></button>
+    <button class="side-dot" data-target="#chapter-config" data-label="04 Studio" aria-label="Bespoke Configurator"></button>
+    <button class="side-dot" data-target="#chapter-finale" data-label="05 Reserve" aria-label="Reserve"></button>
+  </nav>
+
+  <!-- Drag Hint Pill -->
+  <div id="drag-hint" class="drag-hint">↔ DRAG ANYWHERE TO ORBIT 360°</div>
+
+  <!-- SCROLL CONTENT -->
+  <main class="scroll-root">
+    <!-- CHAPTER 01: HERO -->
+    <section id="chapter-hero" class="chapter chapter-hero">
+      <div class="chapter-inner left-align">
+        <div class="mono-eyebrow">LIMITED EDITION • 250 PIECES WORLDWIDE</div>
+        <h1 class="display-title">
+          Time,<br />
+          <em>Sculpted</em><br />
+          in Light.
+        </h1>
+        <p class="lead">
+          An architectural skeleton chronograph forged in brushed Grade 5 titanium, paired with an exposed high-beat mechanical calibre.
+        </p>
+        <div class="hero-meta">
+          <div>
+            <span class="meta-label">MOVEMENT</span>
+            <strong>Calibre A-01</strong>
+          </div>
+          <div>
+            <span class="meta-label">POWER RESERVE</span>
+            <strong>72 Hours</strong>
+          </div>
+          <div>
+            <span class="meta-label">CRYSTAL</span>
+            <strong>Domed Sapphire</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <span>SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: CRAFTSMANSHIP MACRO -->
+    <section id="chapter-craft" class="chapter chapter-craft">
+      <div class="chapter-inner right-align">
+        <div class="mono-eyebrow">02 — OPTICS &amp; METALLURGY</div>
+        <h2 class="section-title">Zero Distortion.<br />Pure Reflection.</h2>
+        <p class="body-copy">
+          Machined over 18 hours from a single billet, every brushed bevel catches custom studio rim light while the engraved tachymeter bezel frames the living open-heart dial beneath.
+        </p>
+        <ul class="spec-list">
+          <li><span>Case Diameter</span><strong>41.0 mm</strong></li>
+          <li><span>Water Resistance</span><strong>100 m / 10 ATM</strong></li>
+          <li><span>Bezel Scale</span><strong>Engraved Tachymètre</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: EXPLODED VIEW -->
+    <section id="chapter-explode" class="chapter chapter-explode">
+      <div class="chapter-inner top-center">
+        <div class="mono-eyebrow">03 — DECONSTRUCTED ENGINEERING</div>
+        <h2 class="section-title">Anatomy of Calibre A-01</h2>
+        <p class="body-copy center-copy">
+          Watch all 8 horological layers separate smoothly in 3D space — from Fresnel sapphire dome to the exposed brass gear train.
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: LIVE 3D CONFIGURATOR -->
+    <section id="chapter-config" class="chapter chapter-config">
+      <div class="config-layout">
+        <div class="config-spacer"></div>
+        <aside class="config-panel">
+          <div class="mono-eyebrow">04 — BESPOKE 3D STUDIO</div>
+          <h2 class="config-title">Craft Your Edition</h2>
+          <p class="config-sub">Drag freely to orbit 360° and swap finishes in real time.</p>
+
+          <div class="config-group">
+            <div class="config-label">
+              <span>CASE &amp; BRACELET</span>
+              <strong id="selected-finish-name">Obsidian Titanium</strong>
+            </div>
+            <div class="swatch-row" id="finish-swatches">
+              <button class="swatch active" data-finish="titanium" title="Obsidian Titanium" style="--sw:#353942"></button>
+              <button class="swatch" data-finish="rosegold" title="18K Rose Gold" style="--sw:#dca07b"></button>
+              <button class="swatch" data-finish="platinum" title="Brushed Platinum" style="--sw:#dce1ea"></button>
+              <button class="swatch" data-finish="emerald" title="Emerald Carbon" style="--sw:#18473b"></button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <div class="config-label">
+              <span>SUNBURST DIAL</span>
+              <strong id="selected-dial-name">Midnight Sunburst</strong>
+            </div>
+            <div class="swatch-row" id="dial-swatches">
+              <button class="swatch active" data-dial="midnight" title="Midnight Sunburst" style="--sw:#1d2436"></button>
+              <button class="swatch" data-dial="abyssal" title="Abyssal Blue" style="--sw:#143d73"></button>
+              <button class="swatch" data-dial="champagne" title="Champagne Gold" style="--sw:#7a5b2e"></button>
+              <button class="swatch" data-dial="crimson" title="Racing Crimson" style="--sw:#6e1a2c"></button>
+            </div>
+          </div>
+
+          <div class="config-toggles">
+            <button id="toggle-explode-btn" class="ghost-btn">✦ Explode Layers</button>
+            <button id="reset-orbit-btn" class="ghost-btn">↺ Reset Angle</button>
+          </div>
+
+          <div class="price-bar">
+            <div>
+              <span class="meta-label">ESTIMATED RETAIL</span>
+              <div id="live-price" class="price-val">$14,800</div>
+            </div>
+            <button id="open-reserve-btn" class="gold-cta">Reserve Piece</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: FINALE / RESERVATION -->
+    <section id="chapter-finale" class="chapter chapter-finale">
+      <div class="finale-card">
+        <div class="mono-eyebrow">05 — PRIVATE ALLOCATION</div>
+        <h2 class="section-title">Own a Living Sculpture.</h2>
+        <p class="body-copy center-copy">
+          Each Aurelia Chrono is individually numbered and delivered in a hand-lacquered presentation vault.
+        </p>
+        <div class="finale-actions">
+          <button id="finale-reserve-btn" class="gold-cta">Request Private Allocation</button>
+          <a href="#chapter-hero" class="ghost-btn">Back to Top ↑</a>
+        </div>
+        <div class="studio-credit">
+          Three.js r186 • Custom PMREM Lightformers • Brushed PBR • Fresnel Sapphire • GLSL • Lenis • GSAP Master Timeline
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reservation Confirmation Modal -->
+  <div id="reserve-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <button id="close-reserve" class="modal-close" aria-label="Close">✕</button>
+      <div class="mono-eyebrow">PRIVATE CONCIERGE</div>
+      <h3>Allocation Request</h3>
+      <p id="reserve-summary" class="modal-summary"></p>
+      <form id="reserve-form" class="reserve-form">
+        <input type="text" id="res-name" placeholder="Full Name" required />
+        <input type="email" id="res-email" placeholder="Email Address" required />
+        <button type="submit" class="gold-cta" style="width: 100%;">Confirm Private Inquiry</button>
+      </form>
+      <div id="reserve-done" class="reserve-done hidden">
+        ✓ Your bespoke allocation request has been registered. Our Geneva concierge will contact you within 24 hours.
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

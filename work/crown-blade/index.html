@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CROWN &amp; BLADE — Luxury Barbershop &amp; Grooming Lounge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="nav-brand">CROWN &amp; BLADE</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Location</a>
+      </div>
+      <button class="btn btn-gold btn-sm open-booking">Book Now</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge" id="hero-badge">NOW ACCEPTING ONLINE BOOKINGS</div>
+        <h1 class="hero-title">
+          Crafted Cuts.<br />
+          <span>Unmatched Precision.</span>
+        </h1>
+        <p class="hero-sub" id="hero-tagline">Precision Cuts. Hot Towel Shaves. Zero Rush.</p>
+
+        <div class="hero-actions">
+          <button class="btn btn-gold open-booking">Reserve Your Chair</button>
+          <a href="#services" class="btn btn-outline">View Menu &amp; Prices</a>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <strong id="stat-rating">4.9 ★</strong>
+            <span id="stat-reviews">340+ Google Reviews</span>
+          </div>
+          <div class="divider"></div>
+          <div class="trust-item">
+            <strong id="stat-years">8+ Years</strong>
+            <span>Master Craftsmanship</span>
+          </div>
+          <div class="divider"></div>
+          <div class="trust-item">
+            <strong>100%</strong>
+            <span>Complimentary Drink</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Luxury Card -->
+      <div class="hero-visual">
+        <div class="showcase-card">
+          <div class="showcase-top">
+            <span class="dot"></span>
+            <span>LIVE AVAILABILITY TODAY</span>
+          </div>
+          <div class="showcase-emblem">✂</div>
+          <h3 id="card-brand">CROWN &amp; BLADE</h3>
+          <p id="card-city">Austin, TX</p>
+          <div class="slot-pills">
+            <button class="slot-pill open-booking" data-time="2:00 PM">2:00 PM</button>
+            <button class="slot-pill open-booking" data-time="3:30 PM">3:30 PM</button>
+            <button class="slot-pill open-booking" data-time="5:15 PM">5:15 PM</button>
+          </div>
+          <p class="slot-note">Instant confirmation • No prepayment required</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Menu -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">GROOMING MENU</span>
+        <h2>Signature Services</h2>
+        <p>Every appointment includes a personal style consultation, warm neck lather, and hot towel finish.</p>
+      </div>
+      <div id="services-grid" class="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="experience" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">THE DIFFERENCE</span>
+        <h2>More Than Just a Haircut</h2>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3>Zero-Rush Appointments</h3>
+          <p>We book generous time blocks so your barber focuses on sharp blends and clean details—never rushing to the next chair.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3>Hot Towel &amp; Cold Drink</h3>
+          <p>Unwind with an espresso, cold brew, or chilled drink on the house while our signature eucalyptus hot towel resets your day.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3>60-Second Online Booking</h3>
+          <p>Skip the phone tag. Pick your service, lock in your chair in seconds, and walk straight in at your exact time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">CLIENT LOVE</span>
+        <h2>Rated <span id="reviews-rating">4.9</span> Stars Locally</h2>
+      </div>
+      <div id="reviews-grid" class="reviews-grid"></div>
+    </div>
+  </section>
+
+  <!-- Visit & Contact -->
+  <section id="visit" class="section section-alt">
+    <div class="container visit-grid">
+      <div class="visit-card">
+        <span class="eyebrow">VISIT THE LOUNGE</span>
+        <h2>Ready for Your Cleanest Cut?</h2>
+        <p class="visit-address" id="visit-address">418 South Congress Ave, Austin, TX 78704</p>
+        <div class="contact-links">
+          <a id="phone-link" href="tel:+15125550194" class="contact-chip">📞 <span id="phone-text">(512) 555-0194</span></a>
+          <span class="contact-chip" id="ig-text">📸 @crownandblade.atx</span>
+        </div>
+        <button class="btn btn-gold open-booking" style="margin-top: 22px;">Book Appointment Now</button>
+      </div>
+
+      <div class="hours-card">
+        <h3>Opening Hours</h3>
+        <div id="hours-list" class="hours-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="footer-brand">© 2026 CROWN &amp; BLADE. All rights reserved.</span>
+      <span class="demo-tag">Website Concept Preview</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile CTA -->
+  <div class="mobile-sticky">
+    <button class="btn btn-gold open-booking" style="width: 100%;">Reserve Your Chair — 60s Booking</button>
+  </div>
+
+  <!-- Interactive Booking Modal -->
+  <div id="booking-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <button id="close-modal" class="modal-close" aria-label="Close">✕</button>
+      <span class="eyebrow">INSTANT RESERVATION</span>
+      <h3 id="modal-title">Book Your Chair</h3>
+      <form id="booking-form" class="booking-form">
+        <label>
+          <span>Select Service</span>
+          <select id="book-service" required></select>
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Preferred Date</span>
+            <input type="date" id="book-date" required />
+          </label>
+          <label>
+            <span>Preferred Time</span>
+            <select id="book-time" required>
+              <option>10:00 AM</option>
+              <option>11:30 AM</option>
+              <option>2:00 PM</option>
+              <option>3:30 PM</option>
+              <option>5:15 PM</option>
+              <option>6:30 PM</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Your Name</span>
+          <input type="text" id="book-name" placeholder="Alex Morgan" required />
+        </label>
+        <label>
+          <span>Phone Number</span>
+          <input type="tel" id="book-phone" placeholder="(512) 555-0123" required />
+        </label>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Confirm Booking Request</button>
+      </form>
+      <div id="booking-success" class="booking-success hidden">
+        <div class="check-icon">✓</div>
+        <h4>Request Received!</h4>
+        <p id="booking-summary"></p>
+        <a id="whatsapp-confirm" href="#" target="_blank" rel="noopener" class="btn btn-gold" style="width: 100%; margin-top: 14px;">
+          Send Instant WhatsApp Confirmation
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

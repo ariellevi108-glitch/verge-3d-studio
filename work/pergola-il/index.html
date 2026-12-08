@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>פרגולות אלומיניום ופתרונות הצללה בהתאמה אדריכלית</title>
+  <meta name="description" content="תכנון, ייצור והתקנת פרגולות אלומיניום, פרגולות חשמליות, סגירות חורף ושערי אלומיניום. תכננו את הפרגולה באתר וקבלו הצעת מחיר מדויקת בוואטסאפ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Architectural Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" data-shop="monogram">AL</span>
+        <div class="brand-copy">
+          <span class="brand-name" data-shop="name">אלומיניום ופרגולות</span>
+          <span class="brand-sub" data-shop="subtitle">פרגולות אלומיניום והצללה אדריכלית</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a href="#planner">תכנון פרגולה</a>
+        <a href="#solutions">פתרונות אלומיניום</a>
+        <a href="#reviews">ביקורות לקוחות</a>
+        <a href="#contact">יצירת קשר</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="tel-pill" data-shop-tel href="tel:0500000000">
+          <span class="live-dot"></span>
+          <span data-shop="phone">050-000-0000</span>
+        </a>
+        <button class="btn btn-dark btn-sm" id="navQuoteBtn" type="button">הצעת מחיר</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Interactive Architectural Pergola Spec Planner (Engineered Above-the-Fold!) -->
+    <section class="hero-section" id="planner">
+      <div class="container hero-grid">
+        <!-- Right Column (RTL): Brand Proof + Live Interactive Pergola Planner -->
+        <div class="hero-panel">
+          <div class="proof-bar">
+            <span class="proof-stars">★★★★★</span>
+            <strong data-shop="rating">5.0</strong>
+            <span class="proof-sep">•</span>
+            <span data-shop="reviewCountText">ביקורות מאומתות בגוגל</span>
+            <span class="proof-sep">•</span>
+            <span class="proof-city" data-shop="city">מרכז הארץ</span>
+          </div>
+
+          <h1 class="hero-title" data-shop="heroTitle">פרגולות אלומיניום בהתאמה אדריכלית.</h1>
+          <p class="hero-sub" data-shop="heroDesc">
+            תכנון, ייצור והתקנה מוקפדת של פרגולות חשמליות, פרגולות קבועות וסגירות חורף — בלי מתווכים ועם עמידה מלאה בזמנים.
+          </p>
+
+          <!-- Interactive Pergola Lead-Spec Planner -->
+          <div class="planner-card" role="region" aria-label="מתכנן פרגולה והצעת מחיר">
+            <div class="planner-head">
+              <span class="planner-kicker">מתכנן מפרט מהיר</span>
+              <span class="planner-area-badge" id="areaBadge">20 מ״ר (5×4 מ׳)</span>
+            </div>
+
+            <!-- 1. Pergola Type -->
+            <div class="planner-types" role="group" aria-label="סוג פרגולה">
+              <button class="type-chip active" data-type="פרגולה חשמלית (רפפות)" data-img="hero" type="button">חשמלית (רפפות)</button>
+              <button class="type-chip" data-type="פרגולת אלומיניום קבועה" data-img="hero" type="button">קבועה להצללה</button>
+              <button class="type-chip" data-type="פרגולה תלויה ללא עמודים" data-img="hero" type="button">תלויה ללא עמודים</button>
+              <button class="type-chip" data-type="סגירת חורף וזכוכית" data-img="winter" type="button">סגירת חורף</button>
+            </div>
+
+            <!-- 2. Dimensions Sliders -->
+            <div class="sliders-grid">
+              <div class="slider-box">
+                <div class="slider-top">
+                  <label for="widthSlider">רוחב</label>
+                  <strong id="widthVal">5.0 מ׳</strong>
+                </div>
+                <input type="range" id="widthSlider" min="2" max="10" step="0.5" value="5" />
+              </div>
+              <div class="slider-box">
+                <div class="slider-top">
+                  <label for="depthSlider">עומק</label>
+                  <strong id="depthVal">4.0 מ׳</strong>
+                </div>
+                <input type="range" id="depthSlider" min="2" max="7" step="0.5" value="4" />
+              </div>
+            </div>
+
+            <!-- 3. Profile Finish & Add-ons -->
+            <div class="finish-row">
+              <div class="swatches" role="group" aria-label="צבע פרופיל אלומיניום">
+                <button class="swatch-btn active" data-color="שחור איירון" data-img="hero" type="button">
+                  <span class="dot dot-black"></span> שחור איירון
+                </button>
+                <button class="swatch-btn" data-color="אפור גרפיט" data-img="hero" type="button">
+                  <span class="dot dot-graphite"></span> גרפיט
+                </button>
+                <button class="swatch-btn" data-color="דמוי עץ אלון" data-img="winter" type="button">
+                  <span class="dot dot-oak"></span> דמוי עץ
+                </button>
+                <button class="swatch-btn" data-color="לבן שמנת" data-img="hero" type="button">
+                  <span class="dot dot-cream"></span> לבן שמנת
+                </button>
+              </div>
+            </div>
+
+            <div class="addons-row">
+              <label class="addon-check"><input type="checkbox" value="תאורת LED מובנית" checked /> תאורת LED מובנית</label>
+              <label class="addon-check"><input type="checkbox" value="מסך זיפ / סוכך צד" /> מסך זיפ צד</label>
+              <label class="addon-check"><input type="checkbox" value="חיישן גשם ורוח" /> חיישן גשם</label>
+            </div>
+
+            <button class="btn btn-accent btn-lg btn-full" id="sendSpecWhatsApp" type="button">
+              שלח מפרט זה להצעת מחיר מדויקת בוואטסאפ ←
+            </button>
+          </div>
+        </div>
+
+        <!-- Left Column (RTL): Architectural Photography Frame with Live Overlay Spec -->
+        <div class="visual-column">
+          <div class="arch-frame">
+            <img
+              id="showcaseImg"
+              src="images/pergola-hero.jpg"
+              alt="פרגולת אלומיניום חשמלית אדריכלית עם תאורת לד"
+            />
+            <div class="arch-frame-gradient"></div>
+
+            <!-- Business Architectural Stamp on Top -->
+            <div class="arch-top-stamp">
+              <span class="stamp-brand" data-shop="name">אלומיניום ופרגולות</span>
+              <span class="stamp-sep">|</span>
+              <span data-shop="city">ישראל</span>
+            </div>
+
+            <!-- Live Spec Readout Bar on Bottom of Image -->
+            <div class="arch-spec-overlay">
+              <div class="spec-item">
+                <span>דגם נבחר</span>
+                <strong id="overlayType">פרגולה חשמלית (רפפות)</strong>
+              </div>
+              <div class="spec-item">
+                <span>מידות ושטח</span>
+                <strong id="overlayDims">5.0 × 4.0 מ׳ (20 מ״ר)</strong>
+              </div>
+              <div class="spec-item">
+                <span>גמר פרופיל</span>
+                <strong id="overlayColor">שחור איירון</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="credentials-strip">
+            <div><strong>6063-T5</strong><span>אלומיניום תקני עמיד לחלודה</span></div>
+            <div><strong>ייצור מותאם</strong><span>מדידה בלייזר בבית הלקוח</span></div>
+            <div><strong>אחריות מלאה</strong><span>צביעה בתנור והתקנה מקצועית</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions Showcase -->
+    <section class="section section-alt" id="solutions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ARCHITECTURAL ALUMINUM • תחומי התמחות</span>
+            <h2 class="section-title">פתרונות אלומיניום שמחזיקים עשרות שנים.</h2>
+          </div>
+          <p class="section-note">אפס תחזוקה, אפס צביעה מחדש, ורמת גימור נקייה בלי ברגים חשופים.</p>
+        </div>
+
+        <div class="solutions-grid">
+          <article class="sol-card">
+            <div class="sol-img-wrap">
+              <img src="images/pergola-hero.jpg" alt="פרגולת אלומיניום חשמלית" loading="lazy" />
+            </div>
+            <div class="sol-body">
+              <span class="sol-num">01</span>
+              <h3>פרגולות אלומיניום חשמליות (ביוקלימטיות)</h3>
+              <p>רפפות אלומיניום מתכווננות בשלט רחוק, ניקוז מי גשמים סמוי בתוך העמודים ותאורת LED היקפית מובנית.</p>
+              <button class="btn btn-line btn-sm sol-quote-btn" data-type="פרגולה חשמלית (רפפות)" type="button">תכנן פרגולה חשמלית</button>
+            </div>
+          </article>
+
+          <article class="sol-card">
+            <div class="sol-img-wrap">
+              <img src="images/pergola-winter.jpg" alt="סגירת חורף ופרגולה דמוי עץ" loading="lazy" />
+            </div>
+            <div class="sol-body">
+              <span class="sol-num">02</span>
+              <h3>סגירות חורף, זכוכית ופרגולות דמוי עץ</h3>
+              <p>הפיכת המרפסת או החצר לחדר אירוח מלא לכל ימות השנה — זכוכית הזזה מחוסמת, פרופילים דמוי עץ אלון ומסכי זיפ.</p>
+              <button class="btn btn-line btn-sm sol-quote-btn" data-type="סגירת חורף וזכוכית" type="button">תכנן סגירת חורף</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="extra-services">
+          <div class="extra-item">
+            <strong>03 · פרגולות קבועות ותלויות</strong>
+            <span>הצללה נקייה למרפסות שמש וחצרות, כולל קונסטרוקציה תלויה ללא עמודים בחזית.</span>
+          </div>
+          <div class="extra-item">
+            <strong>04 · שערים, גדרות ומסתורי כביסה</strong>
+            <span>שערי כניסה וחניה חשמליים וגדרות אלומיניום תואמות לצבע הפרגולה.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Google Reviews -->
+    <section class="section section-dark" id="reviews">
+      <div class="container">
+        <div class="reviews-head">
+          <div>
+            <span class="eyebrow light">VERIFIED GOOGLE REVIEWS</span>
+            <h2 class="section-title light">מה לקוחות אמיתיים כותבים עלינו</h2>
+          </div>
+          <div class="rating-summary">
+            <span class="score-big" data-shop="rating">5.0</span>
+            <div>
+              <div class="stars-gold">★★★★★</div>
+              <span class="score-sub" data-shop="reviewCountText">ביקורות מאומתות בגוגל</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Direct Contact & Site Measurement -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">SITE MEASUREMENT • מדידה וייעוץ</span>
+          <h2 class="section-title">רוצים לקבל הצעת מחיר מסודרת?</h2>
+          <p class="contact-lead">
+            שלחו מידות משוערות או תמונה של המרפסת / החצר בוואטסאפ ונחזור אליכם עם המלצה מקצועית והערכת מחיר מסודרת.
+          </p>
+
+          <dl class="info-ledger">
+            <div class="info-row">
+              <dt>אזור פעילות / כתובת</dt>
+              <dd data-shop="address">מרכז הארץ</dd>
+            </div>
+            <div class="info-row">
+              <dt>טלפון ישיר ווואטסאפ</dt>
+              <dd><a data-shop-tel href="tel:0500000000" data-shop="phoneFull">050-000-0000</a></dd>
+            </div>
+            <div class="info-row">
+              <dt>שירותי החברה</dt>
+              <dd data-shop="servicesLine">פרגולות אלומיניום, פרגולות חשמליות, סגירות חורף ושערים</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact-card">
+          <span class="eyebrow">DIRECT WHATSAPP</span>
+          <h3>תיאום מדידה וייעוץ מול <span data-shop="ownerDisplay">הצוות שלנו</span></h3>
+          <p>בלי מוקדנים ובלי טפסים ארוכים — שיחה ישירה עם איש המקצוע שגם מתקין בשטח.</p>
+          <button class="btn btn-accent btn-lg btn-full" id="footerWhatsAppBtn" type="button">
+            שלח הודעה ישירה בוואטסאפ
+          </button>
+          <a class="btn btn-line btn-lg btn-full" data-shop-tel href="tel:0500000000">
+            חיוג ישיר: <span data-shop="phoneBtn">050-000-0000</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-shop="name">אלומיניום ופרגולות</strong>
+        <span class="footer-sub" data-shop="address">ישראל</span>
+      </div>
+      <span class="footer-copy">© 2026 כל הזכויות שמורות</span>
+    </div>
+  </footer>
+
+  <script src="js/shops.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
